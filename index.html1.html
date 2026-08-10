@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaik Mohammed Kamran — Software &amp; DevOps Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1020;
+    --bg-panel:#111A2E;
+    --bg-panel-hi:#182441;
+    --line:#293858;
+    --line-soft:#1B2742;
+    --text:#F3F6FC;
+    --text-dim:#A8B3C7;
+    --text-faint:#6F7D96;
+    --amber:#8B7CFF;
+    --amber-dim:#675CBE;
+    --green:#67E8C0;
+    --red:#FF7A90;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+    background-position: -1px -1px;
+  }
+  ::selection{ background:var(--amber); color:var(--bg); }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{ max-width:980px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,34,51,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:60px;
+  }
+  .brand{
+    font-family:var(--mono); font-weight:600; font-size:14px; letter-spacing:0.02em;
+    color:var(--text);
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .dot{ width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); animation:blink 2.4s ease-in-out infinite; }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+  .navlinks{ display:flex; gap:26px; font-family:var(--mono); font-size:12.5px; color:var(--text-dim); }
+  .navlinks a{ position:relative; padding:4px 0; transition:color .2s ease; }
+  .navlinks a:hover{ color:var(--amber); }
+  .navlinks a::before{ content:'./'; color:var(--amber-dim); }
+  @media (max-width:640px){ .navlinks{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:96px 0 72px; position:relative; }
+  .kicker{
+    font-family:var(--mono); font-size:12.5px; color:var(--amber);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .kicker .rule{ width:34px; height:1px; background:var(--amber-dim); }
+  .term{
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--text-dim);
+    min-height:22px;
+    margin-bottom:26px;
+  }
+  .term .caret{ display:inline-block; width:8px; height:16px; background:var(--amber); vertical-align:-3px; animation:caret 1s steps(1) infinite; }
+  @keyframes caret{ 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+
+  h1{
+    font-family:var(--sans);
+    font-weight:700;
+    font-size:clamp(34px, 6vw, 58px);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    max-width:16ch;
+  }
+  h1 .accent{ color:var(--amber); }
+  .role{
+    font-family:var(--mono); font-size:16px; color:var(--text-dim);
+    margin-top:18px; letter-spacing:0.01em;
+  }
+  .lede{
+    max-width:58ch; color:var(--text-dim); margin-top:22px; font-size:15.5px;
+  }
+  .hero-cta{ display:flex; gap:14px; margin-top:36px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:12px 20px;
+    border:1px solid var(--line); border-radius:3px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:all .18s ease;
+  }
+  .btn.primary{ background:var(--amber); color:#0B2233; border-color:var(--amber); font-weight:600; }
+  .btn.primary:hover{ background:#ffc576; transform:translateY(-1px); }
+  .btn.ghost:hover{ border-color:var(--amber); color:var(--amber); transform:translateY(-1px); }
+
+  .meta-row{
+    margin-top:56px; display:flex; gap:0; border:1px solid var(--line); border-radius:4px; overflow:hidden;
+    font-family:var(--mono); font-size:12px;
+  }
+  .meta-cell{ flex:1; padding:14px 16px; border-right:1px solid var(--line); }
+  .meta-cell:last-child{ border-right:none; }
+  .meta-cell .k{ color:var(--text-faint); color:var(--text-dim); opacity:.7; display:block; margin-bottom:4px; }
+  .meta-cell .v{ color:var(--text); }
+  @media (max-width:640px){ .meta-row{ flex-wrap:wrap; } .meta-cell{ flex:1 1 50%; border-bottom:1px solid var(--line);} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:76px 0; border-top:1px solid var(--line-soft); }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:40px; }
+  .sec-tag{ font-family:var(--mono); font-size:12px; color:var(--amber-dim); }
+  .sec-title{ font-size:26px; font-weight:700; letter-spacing:-0.01em; }
+  .fade{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .fade.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- STACK / SKILLS ---------- */
+  .stack-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+  .stack-card{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:6px; padding:20px;
+  }
+  .stack-card h3{
+    font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--text-dim); margin-bottom:14px; display:flex; align-items:center; gap:8px;
+  }
+  .stack-card h3::before{ content:'#'; color:var(--amber); }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family:var(--mono); font-size:12px; padding:6px 10px;
+    background:var(--bg-panel-hi); border:1px solid var(--line); border-radius:3px; color:var(--text);
+  }
+
+  /* ---------- EXPERIENCE (git log) ---------- */
+  .commit{
+    display:grid; grid-template-columns:20px 1fr; gap:16px; padding:22px 0; border-bottom:1px solid var(--line-soft);
+  }
+  .commit:last-child{ border-bottom:none; }
+  .commit .rail{ position:relative; }
+  .commit .node{ width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--amber); margin-top:5px; }
+  .commit .thread{ position:absolute; top:16px; bottom:-22px; left:4px; width:1px; background:var(--line); }
+  .commit:last-child .thread{ display:none; }
+  .commit-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-bottom:6px; }
+  .commit-hash{ color:var(--amber); }
+  .commit-title{ font-size:17px; font-weight:600; margin-bottom:4px; }
+  .commit-org{ font-family:var(--mono); font-size:13px; color:var(--text-dim); margin-bottom:12px; }
+  .commit ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .commit li{ padding-left:18px; position:relative; font-size:14.5px; color:var(--text-dim); }
+  .commit li::before{ content:'+'; position:absolute; left:0; color:var(--green); font-family:var(--mono); }
+
+  /* ---------- PROJECTS (pipeline cards) ---------- */
+  .proj{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:8px; padding:28px;
+    margin-bottom:24px;
+  }
+  .proj-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:6px; }
+  .proj h3{ font-size:19px; font-weight:700; }
+  .badge{
+    font-family:var(--mono); font-size:11px; padding:4px 10px; border-radius:20px;
+    background:rgba(110,231,183,0.12); color:var(--green); border:1px solid rgba(110,231,183,0.35);
+    white-space:nowrap;
+  }
+  .proj-dates{ font-family:var(--mono); font-size:12px; color:var(--text-faint); color:var(--text-dim); opacity:.75; margin-bottom:18px; }
+  .pipeline{ display:flex; align-items:center; margin:22px 0; }
+  .stage{
+    flex:1; text-align:center; font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
+    position:relative; padding-top:26px;
+  }
+  .stage .pt{
+    position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:14px; height:14px; border-radius:50%; background:var(--bg-panel-hi); border:2px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .stage.done .pt{ border-color:var(--green); background:var(--green); box-shadow:0 0 10px rgba(110,231,183,.5); }
+  .connector{ height:2px; flex:0 0 40px; background:var(--line); position:relative; top:-13px; overflow:hidden; }
+  .connector::after{
+    content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:var(--green);
+    animation: flow 2.8s linear infinite;
+  }
+  @keyframes flow{ to{ left:100%; } }
+  .proj p.desc{ color:var(--text-dim); font-size:14.5px; margin-bottom:16px; }
+  .proj ul{ list-style:none; display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+  .proj li{ padding-left:18px; position:relative; font-size:14.5px; color:var(--text-dim); }
+  .proj li::before{ content:'▸'; position:absolute; left:0; color:var(--amber); }
+  .tech-row{ display:flex; flex-wrap:wrap; gap:8px; }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-card{
+    display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:8px; padding:26px;
+  }
+  .edu-card h3{ font-size:18px; margin-bottom:6px; }
+  .edu-card .org{ font-family:var(--mono); font-size:13px; color:var(--text-dim); }
+  .edu-stat{ text-align:right; font-family:var(--mono); }
+  .edu-stat .num{ font-size:26px; color:var(--amber); font-weight:700; }
+  .edu-stat .lbl{ font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.06em; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{ padding:70px 0 60px; border-top:1px solid var(--line-soft); }
+  .prompt-box{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:8px; padding:30px;
+    font-family:var(--mono); font-size:13.5px;
+  }
+  .prompt-line{ color:var(--text-dim); margin-bottom:10px; }
+  .prompt-line .p1{ color:var(--green); }
+  .prompt-line .p2{ color:var(--amber); }
+  .contact-links{ display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; }
+  .contact-links a{
+    font-family:var(--mono); font-size:13px; padding:10px 16px; border:1px solid var(--line); border-radius:4px;
+    transition:all .18s ease;
+  }
+  .contact-links a:hover{ border-color:var(--amber); color:var(--amber); transform:translateY(-1px); }
+  .foot-note{ margin-top:30px; font-family:var(--mono); font-size:11.5px; color:var(--text-faint); color:var(--text-dim); opacity:.6; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  /* Modern visual polish */
+  body{
+    background-image:
+      radial-gradient(circle at 15% 5%, rgba(139,124,255,.12), transparent 28%),
+      radial-gradient(circle at 85% 25%, rgba(103,232,192,.07), transparent 24%),
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  }
+  .btn.primary{
+    box-shadow:0 8px 24px rgba(139,124,255,.22);
+  }
+  .stack-card,.proj,.edu-card,.prompt-box{
+    box-shadow:0 10px 35px rgba(0,0,0,.14);
+    transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  .stack-card:hover,.proj:hover,.edu-card:hover,.prompt-box:hover{
+    transform:translateY(-3px);
+    border-color:var(--amber);
+    box-shadow:0 14px 40px rgba(0,0,0,.2);
+  }
+  .chip{
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .chip:hover{
+    background:rgba(139,124,255,.14);
+    border-color:var(--amber);
+    transform:translateY(-1px);
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><span class="dot"></span> kamran<span style="color:var(--text-dim)">@</span>portfolio</div>
+    <div class="navlinks">
+      <a href="#stack">stack</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none; padding-top:80px;">
+    <div class="kicker"><span class="rule"></span> BENGALURU, INDIA · OPEN TO RELOCATE</div>
+    <div class="term" id="termLine"></div>
+    <h1>Shaik Mohammed <span class="accent">Kamran</span></h1>
+    <div class="role">Software &amp; DevOps Engineer — Python · Flask · Docker · Jenkins</div>
+    <p class="lede">CS &amp; Engineering graduate who builds web apps end‑to‑end and automates the road to production. Comfortable moving from a Flask route to a Jenkins pipeline to a running container, and instrumenting the whole path with Git.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#projects">View projects →</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+
+    <div class="meta-row">
+      <div class="meta-cell"><span class="k">location</span><span class="v">Bengaluru, KA</span></div>
+      <div class="meta-cell"><span class="k">phone</span><span class="v">+91 8123818565</span></div>
+      <div class="meta-cell"><span class="k">email</span><span class="v">shaikmohammedkamran04@gmail.com</span></div>
+      <div class="meta-cell"><span class="k">status</span><span class="v" style="color:var(--green)">● available</span></div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="sec-head fade">
+      <span class="sec-tag">01</span>
+      <h2 class="sec-title">Stack</h2>
+    </div>
+    <div class="stack-grid fade">
+      <div class="stack-card">
+        <h3>languages</h3>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">Embedded C</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h3>web</h3>
+        <div class="chips">
+          <span class="chip">Flask</span><span class="chip">Node.js</span><span class="chip">REST APIs</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Bootstrap</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h3>devops &amp; cloud</h3>
+        <div class="chips">
+          <span class="chip">Docker</span><span class="chip">Jenkins</span><span class="chip">CI/CD</span><span class="chip">Kubernetes</span><span class="chip">Git</span><span class="chip">Linux</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h3>data</h3>
+        <div class="chips">
+          <span class="chip">MySQL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head fade">
+      <span class="sec-tag">02</span>
+      <h2 class="sec-title">Experience</h2>
+    </div>
+    <div class="fade">
+      <div class="commit">
+        <div class="rail"><div class="node"></div><div class="thread"></div></div>
+        <div>
+          <div class="commit-head"><span class="commit-hash">#a1c3f9e</span><span>Jan 2026 – Jul 2026</span></div>
+          <div class="commit-title">Software and Development Intern</div>
+          <div class="commit-org">Vortex IQ — London, United Kingdom</div>
+          <ul>
+            <li>Collaborated with the engineering team on software and application development projects, contributing to real-world tasks and delivery timelines.</li>
+            <li>Applied Python and Java alongside strong problem-solving techniques to build and debug software features.</li>
+            <li>Contributed to team development processes, including version control with Git and iterative testing.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head fade">
+      <span class="sec-tag">03</span>
+      <h2 class="sec-title">Projects</h2>
+    </div>
+
+    <div class="fade">
+      <div class="proj">
+        <div class="proj-top">
+          <h3>Automated CI/CD Pipeline for Web Application</h3>
+          <span class="badge">● build passing</span>
+        </div>
+        <div class="proj-dates">Sep 2025 – Dec 2025</div>
+
+        <div class="pipeline">
+          <div class="stage done"><div class="pt"></div>BUILD</div>
+          <div class="connector"></div>
+          <div class="stage done"><div class="pt"></div>TEST</div>
+          <div class="connector"></div>
+          <div class="stage done"><div class="pt"></div>DEPLOY</div>
+        </div>
+
+        <ul>
+          <li>Containerized a Python Flask / Node.js application with Docker, cutting deployment time by <strong style="color:var(--text)">40%</strong>.</li>
+          <li>Configured a Jenkins CI/CD pipeline to automate the build, test, and deploy phases, triggered automatically by Git commits.</li>
+        </ul>
+        <div class="tech-row">
+          <span class="chip">Docker</span><span class="chip">Jenkins</span><span class="chip">Git</span><span class="chip">DevOps</span>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <h3>Smart Task Management System</h3>
+          <span class="badge">● build passing</span>
+        </div>
+        <div class="proj-dates">Apr 2025 – Jun 2025</div>
+        <p class="desc">A web-based task manager for creating, updating, tracking, and organizing work efficiently.</p>
+        <ul>
+          <li>Implemented user authentication, REST APIs, and MySQL database integration.</li>
+          <li>Built a responsive HTML/CSS interface for day-to-day task tracking.</li>
+        </ul>
+        <div class="tech-row">
+          <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">MySQL</span><span class="chip">HTML/CSS</span><span class="chip">Git</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-head fade">
+      <span class="sec-tag">04</span>
+      <h2 class="sec-title">Education</h2>
+    </div>
+    <div class="edu-card fade">
+      <div>
+        <h3>B.Tech in Computer Science &amp; Engineering</h3>
+        <div class="org">Presidency University — Bengaluru, India</div>
+        <div class="org" style="margin-top:6px; opacity:.8;">Nov 2022 – Jun 2026</div>
+      </div>
+      <div class="edu-stat">
+        <div class="num">6.61</div>
+        <div class="lbl">CGPA / 10</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact">
+    <div class="sec-head fade">
+      <span class="sec-tag">05</span>
+      <h2 class="sec-title">Contact</h2>
+    </div>
+    <div class="prompt-box fade">
+      <div class="prompt-line"><span class="p1">kamran@portfolio</span>:<span class="p2">~$</span> ./reach --out</div>
+      <div class="prompt-line">→ Seeking a Graduate Engineer Trainee role. Open to opportunities in software development, DevOps, and cloud engineering.</div>
+      <div class="contact-links">
+        <a href="mailto:shaikmohammedkamran04@gmail.com">✉ email</a>
+        <a href="tel:+918123818565">☎ +91 8123818565</a>
+        <a href="https://linkedin.com/in/shaik-mohammed-kamran-001959255" target="_blank" rel="noopener">in/ linkedin</a>
+      </div>
+    </div>
+    <div class="foot-note">© 2026 Shaik Mohammed Kamran — built with HTML, CSS &amp; a little CI/CD spirit.</div>
+  </footer>
+
+</main>
+
+<script>
+  // Terminal boot line
+  const termEl = document.getElementById('termLine');
+  const bootText = "$ whoami --role=graduate-engineer-trainee";
+  let i = 0;
+  function typeBoot(){
+    if(i <= bootText.length){
+      termEl.innerHTML = bootText.slice(0,i) + '<span class="caret"></span>';
+      i++;
+      setTimeout(typeBoot, 32);
+    }
+  }
+  typeBoot();
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade').forEach(el=> io.observe(el));
+</script>
+
+</body>
+</html>
